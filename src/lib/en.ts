@@ -215,4 +215,6 @@ export const en = {
   동의: "Accept",
   "방문 통계 끄기": "Turn off analytics",
   "방문 통계 켜기": "Turn on analytics",
+  "가져온 초안이에요. 아직 저장하지 않았어요. 회사 코드나 비밀값이 없는지 확인해 주세요.":
+    "This is an imported draft and isn't saved yet. Check that it has no company code or secrets.",
 } as const

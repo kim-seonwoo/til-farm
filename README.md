@@ -12,6 +12,19 @@
 - **목장**: 지금까지 키운 양이 울타리 안을 돌아다닙니다. 다른 사람의 목장에 건초를 주고 WIL에 댓글을 남길 수 있습니다.
 - 한국어와 영어를 지원합니다. 날짜와 주는 한국 시간을 따릅니다.
 
+## Claude Code에서 쓰기
+
+오늘 Claude Code와 한 작업에서 배운 것을 TIL 초안으로 정리하고, 내용이 채워진 쓰기 화면을 열어 줍니다. Node.js가 필요합니다. Claude Code에서 한 줄씩 입력합니다.
+
+```
+/plugin marketplace add kim-seonwoo/til-farm
+/plugin install til-farm@til-farm
+```
+
+그다음부터 `/til`, 또는 `/til 캐시가 안 지워지던 이유`처럼 주제를 붙여 실행합니다.
+
+초안은 주소의 `#` 뒤에 담겨 브라우저로만 전달되고, **저장을 누르기 전에는 TIL Farm에 올라가지 않습니다.** 오늘 쓴 글이 있으면 뒤에 덧붙입니다.
+
 ## 내 컴퓨터에서 체험하기
 
 Node 22.12 이상, Java 11 이상, [Firebase CLI](https://firebase.google.com/docs/cli)가 필요합니다.

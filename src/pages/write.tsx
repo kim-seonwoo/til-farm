@@ -41,6 +41,7 @@ import {
   type Wil,
 } from "@/lib/data"
 import { useMe } from "@/lib/auth"
+import { mergeIncoming, parseIncoming } from "@/lib/incoming"
 import { sheepName } from "@/lib/sheep"
 import { useLoad } from "@/lib/use-load"
 import {
@@ -54,16 +55,18 @@ import {
 } from "@/lib/week"
 
 /** 저장하기 전에 창을 닫으면 쓰던 글이 남도록 기기에 임시 저장한다. */
-function useDraft<T>(key: string, initial: T) {
+function useDraft<T>(key: string, initial: T, add?: (old: T) => T) {
   const [v, set] = useState<T>(() => {
+    let old = initial
     try {
       const raw = localStorage.getItem(key)
-      return raw ? { ...initial, ...JSON.parse(raw) } : initial
+      if (raw) old = { ...initial, ...JSON.parse(raw) }
     } catch {
-      return initial
+      /* 읽지 못하면 저장된 글에서 시작한다 */
     }
+    return add ? add(old) : old
   })
-  const [dirty, setDirty] = useState(false)
+  const [dirty, setDirty] = useState(!!add)
   useEffect(() => {
     if (!dirty) return
     try {
@@ -187,12 +190,26 @@ function TilForm({
 }) {
   const me = useMe()
   const nav = useNavigate()
-  const { v, edit, clear } = useDraft(`til:${me.uid}:${date}`, {
-    title: til?.title ?? "",
-    body: til?.body ?? "",
-    tags: til?.tags.join(" ") ?? "",
-    visibility: til?.visibility ?? ("public" as Visibility),
-  })
+  const [incoming] = useState(() => parseIncoming(location.hash))
+  const { v, edit, clear } = useDraft(
+    `til:${me.uid}:${date}`,
+    {
+      title: til?.title ?? "",
+      body: til?.body ?? "",
+      tags: til?.tags.join(" ") ?? "",
+      visibility: til?.visibility ?? ("public" as Visibility),
+    },
+    incoming ? (old) => mergeIncoming(old, incoming) : undefined
+  )
+  // 받은 초안은 임시 저장에 들어갔으니 주소에서 지운다
+  useEffect(() => {
+    if (incoming)
+      history.replaceState(
+        history.state,
+        "",
+        location.pathname + location.search
+      )
+  }, [incoming])
   const [busy, setBusy] = useState(false)
   const [grown, setGrown] = useState<number | null>(null)
   const short = v.body.trim().length < 10
@@ -233,6 +250,13 @@ function TilForm({
   }
   return (
     <form onSubmit={save} className="space-y-5">
+      {incoming && (
+        <p role="status" className="rounded-lg bg-accent px-4 py-3 text-sm">
+          {t(
+            "가져온 초안이에요. 아직 저장하지 않았어요. 회사 코드나 비밀값이 없는지 확인해 주세요."
+          )}
+        </p>
+      )}
       <div className="space-y-2">
         <Label htmlFor="title">{t("제목")}</Label>
         <Input

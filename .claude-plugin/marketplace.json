@@ -1,0 +1,12 @@
+{
+  "name": "til-farm",
+  "description": "Claude Code plugin for TIL Farm, a learning journal that grows sheep",
+  "owner": { "name": "TIL Farm" },
+  "plugins": [
+    {
+      "name": "til-farm",
+      "source": "./plugins/til-farm",
+      "description": "Turn today's Claude Code session into a TIL draft. 오늘 작업을 TIL 초안으로 정리해요."
+    }
+  ]
+}

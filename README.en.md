@@ -12,6 +12,19 @@
 - **Farm**: every sheep you've raised wanders around inside the fence. Give hay on other people's farms and comment on their WILs.
 - Available in Korean and English. Dates and weeks follow Korea time (KST).
 
+## Write from Claude Code
+
+Turns what you learned in today's Claude Code session into a TIL draft and opens the write page with it filled in. Requires Node.js. Enter these one at a time in Claude Code:
+
+```
+/plugin marketplace add kim-seonwoo/til-farm
+/plugin install til-farm@til-farm
+```
+
+Then run `/til`, or add a topic, as in `/til why the cache never cleared`.
+
+The draft travels after the `#` in the link, so it only reaches your browser. **Nothing is uploaded to TIL Farm until you press save.** If you've already written today, it is added to the end.
+
 ## Try it locally
 
 You need Node 22.12+, Java 11+ and the [Firebase CLI](https://firebase.google.com/docs/cli).

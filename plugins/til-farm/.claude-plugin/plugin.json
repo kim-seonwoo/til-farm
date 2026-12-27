@@ -1,0 +1,8 @@
+{
+  "name": "til-farm",
+  "version": "0.1.0",
+  "description": "Turn today's Claude Code session into a TIL draft and open it in TIL Farm. Nothing is saved until you press save.",
+  "author": { "name": "TIL Farm" },
+  "homepage": "https://til-farm.web.app",
+  "repository": "https://github.com/kim-seonwoo/til-farm"
+}
