@@ -17,6 +17,7 @@ import { AuthProvider, logOut, useAuth, useMe, wasSignedIn } from "@/lib/auth"
 import { CONFIGURED, DEMO } from "@/lib/firebase"
 import { Button } from "@/components/ui/button"
 import { Status } from "@/components/bits"
+import { Consent } from "@/components/consent"
 import Login from "@/pages/login"
 import Home from "@/pages/home"
 
@@ -168,6 +169,7 @@ export default function App() {
             <Route path="*" element={<Gate />} />
           </Routes>
         </Suspense>
+        <Consent />
       </BrowserRouter>
       <Toaster position="top-center" theme="light" />
     </AuthProvider>

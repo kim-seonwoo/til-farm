@@ -207,4 +207,12 @@ export const en = {
   "TIL · 오늘 배운 것": "TIL · Today",
   "WIL · 한 주 정리": "WIL · This week",
   "날짜는 한국 시간 기준이에요.": "Dates and weeks follow Korea time (KST).",
+  "방문 통계 동의": "Analytics consent",
+  "서비스를 고치는 데 참고하도록 방문 통계를 모아도 될까요? Google Analytics 쿠키를 써요.":
+    "May we collect visit statistics to help improve TIL Farm? This uses Google Analytics cookies.",
+  "자세히 보기": "Learn more",
+  거절: "Decline",
+  동의: "Accept",
+  "방문 통계 끄기": "Turn off analytics",
+  "방문 통계 켜기": "Turn on analytics",
 } as const

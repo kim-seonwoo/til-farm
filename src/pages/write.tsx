@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics"
 import { lang, t } from "@/lib/i18n"
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router"
@@ -221,6 +222,7 @@ function TilForm({
         nav(`/til/${til.id}`)
       } else {
         const n = await createTil(me, date, draft)
+        track("til_create", { stage: n })
         clear()
         setGrown(n)
       }
@@ -462,6 +464,7 @@ function WilForm({
         },
         !!wil
       )
+      if (!wil) track("wil_create")
       clear()
       toast.success(
         wil

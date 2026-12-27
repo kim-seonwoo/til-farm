@@ -13,6 +13,7 @@ import {
   signInWithPopup,
   signOut,
 } from "firebase/auth"
+import { track } from "./analytics"
 import { auth } from "./firebase"
 import { getProfile, isAdmin, saveProfile, type Me } from "./data"
 
@@ -59,6 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           if (!name) {
             name = (u.displayName ?? "").trim().slice(0, 20) || t("새 목장주")
             await saveProfile(u.uid, name)
+            track("sign_up", { method: "google" })
           }
           set({
             me: { uid: u.uid, name, admin: await isAdmin(u.uid) },

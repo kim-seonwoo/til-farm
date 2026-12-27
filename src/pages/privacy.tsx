@@ -1,4 +1,5 @@
 import { lang } from "@/lib/i18n"
+import { ConsentSetting } from "@/components/consent"
 import { Link } from "react-router"
 
 // 공개 배포 전에 반드시 채운다
@@ -12,12 +13,22 @@ const ko: [string, string[]][] = [
     [
       "로그인할 때 Google에서 이름, 이메일 주소, 프로필 사진 주소, 계정 식별값을 받습니다. 접속 기기와 IP 주소 같은 로그인 기록도 Firebase에 남을 수 있습니다.",
       "서비스에서 직접 입력한 이름, TIL, WIL, 댓글, 건초, 신고 내용을 저장합니다.",
-      "쓰던 글은 사용하는 기기의 브라우저에 임시로 저장합니다. 광고나 방문 분석 도구는 쓰지 않습니다.",
+      "쓰던 글은 사용하는 기기의 브라우저에 임시로 저장합니다.",
+    ],
+  ],
+  [
+    "방문 통계와 쿠키",
+    [
+      "동의한 경우에만 Google Analytics로 방문 통계를 모읍니다. 동의하기 전에는 Google Analytics를 불러오지 않습니다. 거절해도 모든 기능을 똑같이 쓸 수 있습니다.",
+      "연 화면의 종류, 들어온 사이트, 화면에서 한 동작, 기기와 브라우저, 언어, IP 주소로 추정한 대략적인 지역을 모읍니다. 방문자를 구분하려고 _ga로 시작하는 쿠키를 최대 2년 동안 저장합니다. 글의 내용, 이름, 이메일, 계정 식별값은 보내지 않으며 광고에 쓰지 않습니다.",
+      "통계는 Google이 미국을 비롯한 해외 서버에서 처리하고, 방문별 기록은 최대 14개월 보관합니다. 아래 버튼으로 언제든 바꿀 수 있고, 브라우저의 추적 거부 설정을 켜면 모으지 않습니다.",
     ],
   ],
   [
     "쓰는 목적",
-    ["로그인과 본인 확인, 글과 양의 저장과 표시, 신고 처리에만 씁니다."],
+    [
+      "로그인과 본인 확인, 글과 양의 저장과 표시, 신고 처리에 씁니다. 동의한 방문 통계는 서비스를 고치는 데만 씁니다.",
+    ],
   ],
   [
     "다른 사용자에게 보이는 정보",
@@ -49,13 +60,21 @@ const enSections: typeof ko = [
     [
       "When you sign in, Google gives us your name, email address, profile photo URL and an account identifier. Firebase may also keep sign-in records such as your device and IP address.",
       "We store what you enter: your display name, TILs, WILs, comments, hay and reports.",
-      "Unsaved drafts are kept in your browser on the device you use. We don't use advertising or analytics tools.",
+      "Unsaved drafts are kept in your browser on the device you use.",
+    ],
+  ],
+  [
+    "Analytics and cookies",
+    [
+      "We collect visit statistics with Google Analytics only if you agree. Nothing is loaded from Google Analytics before that, and everything works the same if you decline.",
+      "We collect the type of page opened, the site you came from, actions on the page, your device and browser, language, and an approximate location based on your IP address. Cookies starting with _ga tell visitors apart and last up to two years. We don't send your posts, name, email address or account identifier, and we don't use this for advertising.",
+      "Google processes the statistics on servers in the United States and other countries, and individual visit records are kept for up to 14 months. You can change your choice at any time with the button below. If your browser's do-not-track setting is on, we collect nothing.",
     ],
   ],
   [
     "Why we use it",
     [
-      "Only to sign you in, to save and show your posts and sheep, and to handle reports.",
+      "Only to sign you in, to save and show your posts and sheep, and to handle reports. If you agree to analytics, we use it only to improve the service.",
     ],
   ],
   [
@@ -104,6 +123,8 @@ export default function Privacy() {
               {l}
             </p>
           ))}
+          {(title === "방문 통계와 쿠키" ||
+            title === "Analytics and cookies") && <ConsentSetting />}
         </section>
       ))}
       <section className="mt-9">
