@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n"
 import type { CSSProperties } from "react"
 import { cn } from "cn"
 import anchors from "@/lib/sheep-anchors.json"
@@ -66,6 +67,7 @@ export function Sheep({
   wil = false,
   size = 120,
   fixed = false,
+  lazy = false,
   className,
 }: {
   stage: number
@@ -74,6 +76,7 @@ export function Sheep({
   wil?: boolean
   size?: number
   fixed?: boolean
+  lazy?: boolean
   className?: string
 }) {
   const n = Math.min(7, Math.max(1, stage))
@@ -92,7 +95,12 @@ export function Sheep({
     <div
       className={cn("sheep shrink-0", className)}
       role="img"
-      aria-label={`${n}단계 ${sheepName(n, week)}${wil ? ", 장식을 달았음" : ""}`}
+      aria-label={t(
+        "{0}단계 {1}{2}",
+        n,
+        sheepName(n, week),
+        wil ? t(", 장식을 달았음") : ""
+      )}
       style={
         {
           width: fixed ? size : Math.round(size * SCALE[n]),
@@ -103,8 +111,14 @@ export function Sheep({
       <div className="sheep-shadow" />
       <div className="sheep-hop">
         <div className="sheep-breathe">
-          <img src={`${src}.webp`} alt="" draggable={false} />
           <img
+            loading={lazy ? "lazy" : undefined}
+            src={`${src}.webp`}
+            alt=""
+            draggable={false}
+          />
+          <img
+            loading={lazy ? "lazy" : undefined}
             src={`${src}-blink.webp`}
             alt=""
             draggable={false}

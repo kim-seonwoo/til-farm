@@ -2,14 +2,69 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/webp" href="/sheep/stage-1.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fcf9f3" />
-    <meta name="description" content="TIL을 쓰면 양이 자라고, WIL로 마무리하면 내 목장에 들어옵니다." />
-    <title>TIL Farm</title>
+    <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <!--seo-->
+    <title>TIL Farm | TIL을 쓰면 양이 자라는 학습 기록 서비스</title>
+    <meta
+      name="description"
+      content="오늘 배운 것을 TIL로 쓰면 양이 한 단계씩 자라요. 매주 WIL로 정리하고 나만의 양 목장을 키우는 무료 학습 기록 서비스, TIL Farm."
+    />
+    <link rel="canonical" href="https://til-farm.web.app/" />
+    <link rel="alternate" hreflang="ko" href="https://til-farm.web.app/" />
+    <link rel="alternate" hreflang="en" href="https://til-farm.web.app/en" />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://til-farm.web.app/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TIL Farm" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:url" content="https://til-farm.web.app/" />
+    <meta
+      property="og:title"
+      content="TIL Farm | 오늘 배운 것을 쓰면 양이 자라요"
+    />
+    <meta
+      property="og:description"
+      content="매일 TIL을 쓰고 매주 WIL로 정리하며 나만의 양 목장을 키워 보세요."
+    />
+    <meta property="og:image" content="https://til-farm.web.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="1단계 털뭉치부터 7단계 희귀 양까지 자라는 클레이 양 일곱 마리"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TIL Farm",
+        "alternateName": "틸팜",
+        "url": "https://til-farm.web.app/",
+        "image": "https://til-farm.web.app/og.png",
+        "description": "TIL과 WIL을 쓰며 양 목장을 키우는 학습 기록 서비스",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      }
+    </script>
+    <!--/seo-->
+    <style>
+      html[data-returning] #prerender {
+        display: none;
+      }
+    </style>
+    <script src="/boot.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n"
 import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router"
 import { linkButton } from "@/lib/link-button"
@@ -171,7 +172,7 @@ export function Pasture({ herd }: { herd: SheepT[] }) {
       <ul
         ref={field}
         className="absolute inset-0 isolate"
-        aria-label="목장의 양"
+        aria-label={t("목장의 양")}
       >
         {herd.map((s) => (
           <li
@@ -216,7 +217,7 @@ export function Pasture({ herd }: { herd: SheepT[] }) {
                   {sheepName(pick.stage, pick.week)}
                 </DialogTitle>
                 <DialogDescription>
-                  {weekLabel(pick.week)} · {pick.stage}단계
+                  {t("{0} · {1}단계", weekLabel(pick.week), pick.stage)}
                 </DialogDescription>
               </DialogHeader>
               <WeekDots
@@ -237,7 +238,7 @@ export function Pasture({ herd }: { herd: SheepT[] }) {
                     to={`/wil/${pick.id}`}
                     className={linkButton({ variant: "outline", size: "lg" })}
                   >
-                    이 주의 WIL
+                    {t("이 주의 WIL")}
                   </Link>
                 )}
               </div>

@@ -1,3 +1,4 @@
+import { lang, switchLang, t } from "@/lib/i18n"
 import { lazy, Suspense, useLayoutEffect } from "react"
 import {
   BrowserRouter,
@@ -12,7 +13,7 @@ import {
 import { House, PenLine, Fence } from "lucide-react"
 import { Toaster } from "sonner"
 import { cn } from "cn"
-import { AuthProvider, logOut, useAuth, useMe } from "@/lib/auth"
+import { AuthProvider, logOut, useAuth, useMe, wasSignedIn } from "@/lib/auth"
 import { CONFIGURED, DEMO } from "@/lib/firebase"
 import { Button } from "@/components/ui/button"
 import { Status } from "@/components/bits"
@@ -35,9 +36,9 @@ function Layout() {
     if (type !== "POP") window.scrollTo(0, 0)
   }, [pathname, type])
   const items = [
-    { to: "/", label: "모두의 목장", icon: House },
-    { to: "/write", label: "쓰기", icon: PenLine },
-    { to: `/ranch/${me.uid}`, label: "내 목장", icon: Fence },
+    { to: "/", label: t("모두의 목장"), icon: House },
+    { to: "/write", label: t("쓰기"), icon: PenLine },
+    { to: `/ranch/${me.uid}`, label: t("내 목장"), icon: Fence },
   ]
   return (
     <div className="min-h-svh pb-20 md:pb-0">
@@ -45,7 +46,7 @@ function Layout() {
         <Link to="/" className="text-lg font-bold tracking-tight">
           TIL Farm
         </Link>
-        <nav className="hidden gap-1 md:flex" aria-label="주 메뉴">
+        <nav className="hidden gap-1 md:flex" aria-label={t("주 메뉴")}>
           {items.map((i) => (
             <NavLink
               key={i.to}
@@ -67,7 +68,7 @@ function Layout() {
         <div className="ml-auto flex items-center gap-1 text-sm">
           {DEMO && (
             <span className="mr-2 rounded border px-2 py-0.5 text-xs text-muted-foreground">
-              체험 모드
+              {t("체험 모드")}
             </span>
           )}
           {me.admin && (
@@ -75,15 +76,22 @@ function Layout() {
               to="/admin"
               className="px-2 py-2 text-muted-foreground hover:text-foreground"
             >
-              관리
+              {t("관리")}
             </Link>
           )}
           <Button
             variant="ghost"
             className="text-muted-foreground"
+            onClick={switchLang}
+          >
+            {lang === "ko" ? "English" : "한국어"}
+          </Button>
+          <Button
+            variant="ghost"
+            className="text-muted-foreground"
             onClick={logOut}
           >
-            로그아웃
+            {t("로그아웃")}
           </Button>
         </div>
       </header>
@@ -94,7 +102,7 @@ function Layout() {
       </main>
       <nav
         className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-3 border-t bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
-        aria-label="주 메뉴"
+        aria-label={t("주 메뉴")}
       >
         {items.map((i) => (
           <NavLink
@@ -124,23 +132,26 @@ function Gate() {
   if (!CONFIGURED)
     return (
       <Status>
-        Firebase 설정이 없어요. .env.local을 채우거나 npm run demo로 실행해
-        주세요.
+        {t(
+          "Firebase 설정이 없어요. .env.local을 채우거나 npm run demo로 실행해 주세요."
+        )}
       </Status>
     )
-  if (loading) return <Status />
+  // 처음 온 사람은 로그인 확인을 기다리지 않고 소개를 바로 본다
+  if (loading) return wasSignedIn() ? <Status /> : <Login />
   if (failed) return <Status error onRetry={() => location.reload()} />
   if (!me) return <Login />
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
+        <Route path="en" element={<Home />} />
         <Route path="write" element={<Write />} />
         <Route path="ranch/:uid" element={<Ranch />} />
         <Route path="til/:id" element={<TilPage />} />
         <Route path="wil/:id" element={<WilPage />} />
         <Route path="admin" element={<Admin />} />
-        <Route path="*" element={<Status>없는 주소예요.</Status>} />
+        <Route path="*" element={<Status>{t("없는 주소예요.")}</Status>} />
       </Route>
     </Routes>
   )
@@ -153,6 +164,7 @@ export default function App() {
         <Suspense fallback={<Status />}>
           <Routes>
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/en/privacy" element={<Privacy />} />
             <Route path="*" element={<Gate />} />
           </Routes>
         </Suspense>

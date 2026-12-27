@@ -1,3 +1,4 @@
+import { lang, t } from "@/lib/i18n"
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { Link, useNavigate, useSearchParams } from "react-router"
 import { AnimatePresence, motion } from "motion/react"
@@ -84,8 +85,8 @@ function useDraft<T>(key: string, initial: T) {
 }
 const failText = (e: unknown) =>
   (e as { code?: string }).code === "permission-denied"
-    ? "저장할 수 없어요. 날짜가 지났는지 확인하고 새로 고쳐 주세요."
-    : "저장하지 못했어요. 쓰던 글은 이 기기에 남아 있어요."
+    ? t("저장할 수 없어요. 날짜가 지났는지 확인하고 새로 고쳐 주세요.")
+    : t("저장하지 못했어요. 쓰던 글은 이 기기에 남아 있어요.")
 
 function PublicSwitch({
   value,
@@ -101,11 +102,11 @@ function PublicSwitch({
         onCheckedChange={(c) => onChange(c ? "public" : "private")}
       />
       <span>
-        {value === "public" ? "모두에게 공개" : "나만 보기"}
+        {value === "public" ? t("모두에게 공개") : t("나만 보기")}
         <span className="block text-xs text-muted-foreground">
           {value === "public"
-            ? "로그인한 사람이 읽을 수 있어요"
-            : "글은 숨기고 양만 보여요"}
+            ? t("로그인한 사람이 읽을 수 있어요")
+            : t("글은 숨기고 양만 보여요")}
         </span>
       </span>
     </label>
@@ -153,19 +154,19 @@ function Grown({
         <DialogHeader className="text-center">
           <DialogTitle className="text-xl">
             {!done
-              ? "양이 꿈틀거려요"
+              ? t("양이 꿈틀거려요")
               : from === 0
-                ? "새 양이 태어났어요"
-                : `${to}단계, ${sheepName(to, week)}이 됐어요`}
+                ? t("새 양이 태어났어요")
+                : t("{0}단계, {1}이 됐어요", to, sheepName(to, week))}
           </DialogTitle>
           <DialogDescription>
             {to === 7
-              ? "일주일을 모두 채웠어요. 이번 주의 희귀 양이에요."
-              : `이번 주에 ${7 - to}일을 더 쓰면 희귀 양이 돼요.`}
+              ? t("일주일을 모두 채웠어요. 이번 주의 희귀 양이에요.")
+              : t("이번 주에 {0}일을 더 쓰면 희귀 양이 돼요.", 7 - to)}
           </DialogDescription>
         </DialogHeader>
         <Button size="lg" onClick={onClose}>
-          목장 보러 가기
+          {t("목장 보러 가기")}
         </Button>
       </DialogContent>
     </Dialog>
@@ -216,7 +217,7 @@ function TilForm({
       if (til) {
         await updateTil(til.id, draft)
         clear()
-        toast.success("글을 고쳤어요")
+        toast.success(t("글을 고쳤어요"))
         nav(`/til/${til.id}`)
       } else {
         const n = await createTil(me, date, draft)
@@ -231,7 +232,7 @@ function TilForm({
   return (
     <form onSubmit={save} className="space-y-5">
       <div className="space-y-2">
-        <Label htmlFor="title">제목</Label>
+        <Label htmlFor="title">{t("제목")}</Label>
         <Input
           id="title"
           className="h-11 text-base"
@@ -239,11 +240,11 @@ function TilForm({
           required
           value={v.title}
           onChange={(e) => edit({ title: e.target.value })}
-          placeholder="한 줄로 요약하면"
+          placeholder={t("한 줄로 요약하면")}
         />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="body">배운 것</Label>
+        <Label htmlFor="body">{t("배운 것")}</Label>
         <Textarea
           id="body"
           className="min-h-64 text-base leading-relaxed"
@@ -251,21 +252,21 @@ function TilForm({
           required
           value={v.body}
           onChange={(e) => edit({ body: e.target.value })}
-          placeholder="무엇을 알게 됐고, 어디에 쓸 수 있나요?"
+          placeholder={t("무엇을 알게 됐고, 어디에 쓸 수 있나요?")}
           aria-describedby="body-help"
         />
         <p id="body-help" className="text-xs text-muted-foreground">
-          마크다운을 쓸 수 있어요. 10자 이상 적어 주세요.
+          {t("마크다운을 쓸 수 있어요. 10자 이상 적어 주세요.")}
         </p>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="tags">태그</Label>
+        <Label htmlFor="tags">{t("태그")}</Label>
         <Input
           id="tags"
           className="h-11 text-base"
           value={v.tags}
           onChange={(e) => edit({ tags: e.target.value })}
-          placeholder="띄어쓰기로 나눠 5개까지"
+          placeholder={t("띄어쓰기로 나눠 5개까지")}
         />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
@@ -278,7 +279,11 @@ function TilForm({
           className="h-11 px-6 text-base"
           disabled={busy || short || !v.title.trim()}
         >
-          {busy ? "저장하는 중" : til ? "고친 글 저장" : "저장하고 양 키우기"}
+          {busy
+            ? t("저장하는 중")
+            : til
+              ? t("고친 글 저장")
+              : t("저장하고 양 키우기")}
         </Button>
       </div>
       {grown !== null && (
@@ -309,7 +314,7 @@ function TilTab({ now }: { now: string }) {
   return (
     <>
       <div className="mb-4">
-        <div role="group" aria-label="날짜" className="flex gap-1.5">
+        <div role="group" aria-label={t("날짜")} className="flex gap-1.5">
           {weekDays(week).map((d) => (
             <button
               key={d}
@@ -332,7 +337,7 @@ function TilTab({ now }: { now: string }) {
                 )}
               >
                 <span className="sr-only">
-                  {days.includes(d) ? "씀" : "안 씀"}
+                  {days.includes(d) ? t("씀") : t("안 씀")}
                 </span>
               </span>
             </button>
@@ -340,7 +345,16 @@ function TilTab({ now }: { now: string }) {
         </div>
       </div>
       <div className="mb-5 flex min-h-20 items-end justify-between gap-4">
-        <h2 className="text-lg font-semibold">{shortDate(date)}에 배운 것</h2>
+        <div>
+          <h2 className="text-lg font-semibold">
+            {t("{0}에 배운 것", shortDate(date))}
+          </h2>
+          {lang === "en" && (
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t("날짜는 한국 시간 기준이에요.")}
+            </p>
+          )}
+        </div>
         {data?.[0] && data[0].stage > 0 && (
           <Sheep
             stage={data[0].stage}
@@ -375,12 +389,12 @@ function LastTodos({ wil }: { wil: Wil }) {
       await saveTodos(wil.id, next)
     } catch {
       setTodos(todos)
-      toast.error("저장하지 못했어요.")
+      toast.error(t("저장하지 못했어요."))
     }
   }
   return (
     <section className="mb-8 rounded-xl bg-muted p-5">
-      <h2 className="font-semibold">지난주에 정한 할 일</h2>
+      <h2 className="font-semibold">{t("지난주에 정한 할 일")}</h2>
       <ul className="mt-3 space-y-2.5">
         {todos.map((t, i) => (
           <li key={i}>
@@ -451,10 +465,10 @@ function WilForm({
       clear()
       toast.success(
         wil
-          ? "WIL을 고쳤어요"
+          ? t("WIL을 고쳤어요")
           : tils.length
-            ? "양이 장식을 달고 목장에 들어왔어요"
-            : "WIL을 저장했어요"
+            ? t("양이 장식을 달고 목장에 들어왔어요")
+            : t("WIL을 저장했어요")
       )
       nav(`/wil/${me.uid}_${week}`)
     } catch (err) {
@@ -466,7 +480,7 @@ function WilForm({
     <form onSubmit={save} className="space-y-9">
       <div className="space-y-2">
         <Label htmlFor="learned" className="text-lg font-semibold">
-          이번 주에 배운 것
+          {t("이번 주에 배운 것")}
         </Label>
         <Textarea
           id="learned"
@@ -475,11 +489,13 @@ function WilForm({
           required
           value={v.learned}
           onChange={(e) => edit({ learned: e.target.value })}
-          placeholder="아래 TIL을 훑어보고, 남길 것만 정리해 보세요"
+          placeholder={t("아래 TIL을 훑어보고, 남길 것만 정리해 보세요")}
         />
       </div>
       <fieldset className="space-y-3">
-        <legend className="mb-3 text-lg font-semibold">공유할 사이트</legend>
+        <legend className="mb-3 text-lg font-semibold">
+          {t("공유할 사이트")}
+        </legend>
         {v.sites.map((s, i) => (
           <div
             key={i}
@@ -487,27 +503,27 @@ function WilForm({
           >
             <Input
               className="h-11 text-base"
-              aria-label={`사이트 ${i + 1} 주소`}
+              aria-label={t("사이트 {0} 주소", i + 1)}
               aria-invalid={!!s.url.trim() && !safeUrl(s.url.trim())}
               value={s.url}
               maxLength={500}
               onChange={(e) => setSite(i, { url: e.target.value })}
-              placeholder="주소"
+              placeholder={t("주소")}
             />
             <Input
               className="order-3 h-11 text-base sm:order-none"
-              aria-label={`사이트 ${i + 1} 설명`}
+              aria-label={t("사이트 {0} 설명", i + 1)}
               value={s.note}
               maxLength={100}
               onChange={(e) => setSite(i, { note: e.target.value })}
-              placeholder="왜 좋았나요?"
+              placeholder={t("왜 좋았나요?")}
             />
             <Button
               type="button"
               variant="ghost"
               size="icon"
               className="size-11"
-              aria-label="이 사이트 지우기"
+              aria-label={t("이 사이트 지우기")}
               onClick={() => edit({ sites: v.sites.filter((_, j) => j !== i) })}
             >
               <X />
@@ -516,7 +532,7 @@ function WilForm({
         ))}
         {bad && (
           <p className="text-sm text-destructive">
-            열 수 없는 주소가 있어요. 주소를 확인해 주세요.
+            {t("열 수 없는 주소가 있어요. 주소를 확인해 주세요.")}
           </p>
         )}
         {v.sites.length < 10 && (
@@ -526,21 +542,23 @@ function WilForm({
             size="lg"
             onClick={() => edit({ sites: [...v.sites, { url: "", note: "" }] })}
           >
-            사이트 추가
+            {t("사이트 추가")}
           </Button>
         )}
       </fieldset>
       <fieldset>
-        <legend className="mb-3 text-lg font-semibold">다음 주에 할 일</legend>
+        <legend className="mb-3 text-lg font-semibold">
+          {t("다음 주에 할 일")}
+        </legend>
         <ul ref={list} className="space-y-2">
-          {v.todos.map((t, i) => (
+          {v.todos.map((todo, i) => (
             <li key={i} className="flex gap-2">
               <Input
                 className="h-11 text-base"
-                aria-label={`할 일 ${i + 1}`}
-                value={t.text}
+                aria-label={t("할 일 {0}", i + 1)}
+                value={todo.text}
                 maxLength={120}
-                placeholder="한 가지씩 적어요"
+                placeholder={t("한 가지씩 적어요")}
                 onChange={(e) =>
                   edit({
                     todos: v.todos.map((x, j) =>
@@ -551,7 +569,7 @@ function WilForm({
                 onKeyDown={(e) => {
                   if (e.key !== "Enter" || e.nativeEvent.isComposing) return
                   e.preventDefault()
-                  if (!t.text.trim() || v.todos.length >= 20) return
+                  if (!todo.text.trim() || v.todos.length >= 20) return
                   edit({ todos: [...v.todos, { text: "", done: false }] })
                   requestAnimationFrame(() =>
                     list.current
@@ -565,7 +583,7 @@ function WilForm({
                 variant="ghost"
                 size="icon"
                 className="size-11"
-                aria-label="이 할 일 지우기"
+                aria-label={t("이 할 일 지우기")}
                 onClick={() =>
                   edit({ todos: v.todos.filter((_, j) => j !== i) })
                 }
@@ -585,7 +603,7 @@ function WilForm({
               edit({ todos: [...v.todos, { text: "", done: false }] })
             }
           >
-            할 일 추가
+            {t("할 일 추가")}
           </Button>
         )}
       </fieldset>
@@ -599,12 +617,16 @@ function WilForm({
           className="h-11 px-6 text-base"
           disabled={busy || bad || short}
         >
-          {busy ? "저장하는 중" : wil ? "고친 WIL 저장" : "WIL 저장하기"}
+          {busy
+            ? t("저장하는 중")
+            : wil
+              ? t("고친 WIL 저장")
+              : t("WIL 저장하기")}
         </Button>
       </div>
       <section>
         <h2 className="text-lg font-semibold">
-          이 주에 쓴 TIL {tils.length}개
+          {t("이 주에 쓴 TIL {0}개", tils.length)}
         </h2>
         {tils.length ? (
           <ul className="-mx-3 mt-1 divide-y">
@@ -614,7 +636,9 @@ function WilForm({
           </ul>
         ) : (
           <p className="mt-2 text-sm text-muted-foreground">
-            이 주에는 TIL이 없어요. WIL은 쓸 수 있지만 양은 생기지 않아요.
+            {t(
+              "이 주에는 TIL이 없어요. WIL은 쓸 수 있지만 양은 생기지 않아요."
+            )}
           </p>
         )}
       </section>
@@ -637,7 +661,7 @@ function WilTab({ now }: { now: string }) {
   )
   return (
     <>
-      <div role="group" aria-label="어느 주" className="mb-7 flex gap-2">
+      <div role="group" aria-label={t("어느 주")} className="mb-7 flex gap-2">
         {[last, thisWeek].map((w) => (
           <button
             key={w}
@@ -652,7 +676,7 @@ function WilTab({ now }: { now: string }) {
             )}
           >
             <span className="block font-semibold">
-              {w === last ? "지난주" : "이번 주"}
+              {w === last ? t("지난주") : t("이번 주")}
             </span>
             <span className="text-xs text-muted-foreground">
               {weekLabel(w)}
@@ -681,9 +705,11 @@ export default function Write() {
   return (
     <div className="mx-auto max-w-2xl pt-6">
       <div className="mb-7 flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">쓰기</h1>
+        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          {t("쓰기")}
+        </h1>
         <Link to="/" className={linkButton({ variant: "ghost" })}>
-          닫기
+          {t("닫기")}
         </Link>
       </div>
       <Tabs
@@ -693,8 +719,8 @@ export default function Write() {
         }
       >
         <TabsList className="mb-6 h-11! w-full">
-          <TabsTrigger value="til">TIL · 오늘 배운 것</TabsTrigger>
-          <TabsTrigger value="wil">WIL · 한 주 정리</TabsTrigger>
+          <TabsTrigger value="til">{t("TIL · 오늘 배운 것")}</TabsTrigger>
+          <TabsTrigger value="wil">{t("WIL · 한 주 정리")}</TabsTrigger>
         </TabsList>
         <TabsContent value="til">
           <TilTab now={now} />

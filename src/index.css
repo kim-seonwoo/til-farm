@@ -99,6 +99,12 @@
     @apply font-sans;
   }
 }
+/* 한글은 단어 단위로 줄을 바꾸고, 긴 주소만 중간에서 끊는다 */
+body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 /* 양의 움직임: 숨쉬기 + 눈 깜빡임 + 가끔 폴짝. --d로 양마다 박자를 어긋나게 한다. */
 .sheep {
   position: relative;

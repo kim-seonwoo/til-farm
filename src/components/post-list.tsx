@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n"
 import { useState } from "react"
 import { Link } from "react-router"
 import { MessageCircle } from "lucide-react"
@@ -23,7 +24,7 @@ const plain = (md: string) =>
     .trim()
 const Private = () => (
   <span className="rounded border px-1.5 py-0.5 text-xs text-muted-foreground">
-    비공개
+    {t("비공개")}
   </span>
 )
 
@@ -89,8 +90,12 @@ export function WilCard({ wil }: { wil: Wil }) {
             {plain(wil.learned)}
           </span>
           <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            {wil.sites.length > 0 && <span>사이트 {wil.sites.length}</span>}
-            {wil.todos.length > 0 && <span>다음 할 일 {wil.todos.length}</span>}
+            {wil.sites.length > 0 && (
+              <span>{t("사이트 {0}", wil.sites.length)}</span>
+            )}
+            {wil.todos.length > 0 && (
+              <span>{t("다음 할 일 {0}", wil.todos.length)}</span>
+            )}
             <span className="inline-flex items-center gap-1">
               <Hay className="size-3.5" />
               {wil.cheers}
@@ -142,7 +147,7 @@ export function Paged<T extends { id: string }>({
       const p = await load(data!.next)
       setData((d) => ({ items: [...d.items, ...p.items], next: p.next }))
     } catch {
-      toast.error("더 불러오지 못했어요.")
+      toast.error(t("더 불러오지 못했어요."))
     }
     setBusy(false)
   }
@@ -152,7 +157,7 @@ export function Paged<T extends { id: string }>({
       {data.next && (
         <div className="mt-4 text-center">
           <Button variant="outline" size="lg" disabled={busy} onClick={more}>
-            더 보기
+            {t("더 보기")}
           </Button>
         </div>
       )}

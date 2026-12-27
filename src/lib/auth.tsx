@@ -1,3 +1,4 @@
+import { lang, saveLang, t } from "./i18n.ts"
 import {
   createContext,
   useContext,
@@ -21,6 +22,25 @@ type State = {
   failed: boolean
   rename: (name: string) => Promise<void>
 }
+const FLAG = "signed-in"
+/** 지난번에 로그인한 채로 떠났는지. 첫 화면을 고르는 데만 쓴다 (public/boot.js와 같은 키). */
+export function wasSignedIn() {
+  try {
+    return !!localStorage.getItem(FLAG)
+  } catch {
+    return false
+  }
+}
+function remember(on: boolean) {
+  try {
+    if (on) {
+      localStorage.setItem(FLAG, "1")
+      saveLang(lang, true)
+    } else localStorage.removeItem(FLAG)
+  } catch {
+    // 저장소를 못 쓰면 매번 소개 화면부터 보여 준다
+  }
+}
 const Ctx = createContext<State | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -32,11 +52,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(
     () =>
       onAuthStateChanged(auth, async (u) => {
+        remember(!!u)
         if (!u) return set({ me: null, loading: false, failed: false })
         try {
           let name = await getProfile(u.uid)
           if (!name) {
-            name = (u.displayName ?? "").trim().slice(0, 20) || "새 목장주"
+            name = (u.displayName ?? "").trim().slice(0, 20) || t("새 목장주")
             await saveProfile(u.uid, name)
           }
           set({
@@ -78,7 +99,7 @@ export const signInDemo = () =>
         sub: "demo-me",
         email: "me@example.com",
         email_verified: true,
-        name: "나",
+        name: t("나"),
       })
     )
   )

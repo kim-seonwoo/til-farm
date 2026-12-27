@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n"
 import { Link, useNavigate, useParams } from "react-router"
 import { linkButton } from "@/lib/link-button"
 import { CheerButton, Confirm, ReportButton, Status } from "@/components/bits"
@@ -13,14 +14,14 @@ export default function TilPage() {
   const nav = useNavigate()
   const { data: til, error, reload } = useLoad(`til:${id}`, () => getTil(id))
   if (til === undefined) return <Status error={error} onRetry={reload} />
-  if (!til) return <Status>글이 없거나 볼 수 없는 글이에요.</Status>
+  if (!til) return <Status>{t("글이 없거나 볼 수 없는 글이에요.")}</Status>
   const own = til.uid === me.uid
   const thisWeek = weekOf(today())
   return (
     <article className="mx-auto max-w-2xl pt-8">
       {til.hidden && (
         <p className="mb-5 rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">
-          관리자가 숨긴 글이에요. 다른 사람에게는 보이지 않아요.
+          {t("관리자가 숨긴 글이에요. 다른 사람에게는 보이지 않아요.")}
         </p>
       )}
       <p className="text-sm text-muted-foreground">
@@ -30,8 +31,12 @@ export default function TilPage() {
         >
           {til.name}
         </Link>{" "}
-        · {shortDate(til.date)} {dayName(til.date)}요일
-        {til.visibility === "private" && " · 나만 보기"}
+        {t(
+          "· {0} {1}요일{2}",
+          shortDate(til.date),
+          dayName(til.date),
+          til.visibility === "private" && " " + t("· 나만 보기")
+        )}
       </p>
       <h1 className="mt-2 text-3xl leading-tight font-bold tracking-tight">
         {til.title}
@@ -59,19 +64,21 @@ export default function TilPage() {
                 to={`/write?date=${til.date}`}
                 className={linkButton({ variant: "ghost", size: "sm" })}
               >
-                고치기
+                {t("고치기")}
               </Link>
             )}
             {!til.hidden && (
               <Confirm
-                trigger="지우기"
-                title="이 TIL을 지울까요?"
+                trigger={t("지우기")}
+                title={t("이 TIL을 지울까요?")}
                 text={
                   til.week === thisWeek
-                    ? "이번 주 글이라 양도 한 단계 작아져요. 되돌릴 수 없어요."
-                    : "지난주 양은 그대로 남아요. 되돌릴 수 없어요."
+                    ? t(
+                        "이번 주 글이라 양도 한 단계 작아져요. 되돌릴 수 없어요."
+                      )
+                    : t("지난주 양은 그대로 남아요. 되돌릴 수 없어요.")
                 }
-                action="지우기"
+                action={t("지우기")}
                 onConfirm={async () => {
                   await deleteTil(til, thisWeek)
                   nav("/", { replace: true })

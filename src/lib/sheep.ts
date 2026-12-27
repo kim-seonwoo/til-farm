@@ -1,20 +1,21 @@
+import { t } from "./i18n.ts"
 import type { Sheep } from "./data"
 
 export const RARE = [
-  { id: "pink", name: "딸기우유 양" },
-  { id: "mint", name: "민트 양" },
-  { id: "lavender", name: "라벤더 양" },
-  { id: "cocoa", name: "코코아 양" },
+  { id: "pink", name: t("딸기우유 양") },
+  { id: "mint", name: t("민트 양") },
+  { id: "lavender", name: t("라벤더 양") },
+  { id: "cocoa", name: t("코코아 양") },
 ] as const
 export const STAGES = [
   "",
-  "털뭉치",
-  "아기 양",
-  "아장아장 양",
-  "어린 양",
-  "뿔난 양",
-  "폭신한 양",
-  "완성된 양",
+  t("털뭉치"),
+  t("아기 양"),
+  t("아장아장 양"),
+  t("어린 양"),
+  t("뿔난 양"),
+  t("폭신한 양"),
+  t("완성된 양"),
 ]
 export const DECOS = ["flower", "bow", "leaf", "berry"] as const
 

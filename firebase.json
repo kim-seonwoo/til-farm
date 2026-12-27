@@ -12,8 +12,20 @@
     ],
     "rewrites": [
       {
+        "source": "/privacy",
+        "destination": "/privacy.html"
+      },
+      {
+        "source": "/en",
+        "destination": "/en.html"
+      },
+      {
+        "source": "/en/privacy",
+        "destination": "/en-privacy.html"
+      },
+      {
         "source": "**",
-        "destination": "/index.html"
+        "destination": "/app.html"
       }
     ],
     "headers": [

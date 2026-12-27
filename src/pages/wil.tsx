@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n"
 import { useState } from "react"
 import { Link, useNavigate, useParams } from "react-router"
 import { toast } from "sonner"
@@ -39,13 +40,15 @@ function Comments({ wil }: { wil: Wil }) {
       setText("")
       reload()
     } catch {
-      toast.error("댓글을 남기지 못했어요. 다시 시도해 주세요.")
+      toast.error(t("댓글을 남기지 못했어요. 다시 시도해 주세요."))
     }
     setBusy(false)
   }
   return (
     <section className="mt-12">
-      <h2 className="text-lg font-semibold">댓글 {data?.length ?? ""}</h2>
+      <h2 className="text-lg font-semibold">
+        {t("댓글 {0}", data?.length ?? "")}
+      </h2>
       {!data ? (
         <Status error={error} onRetry={reload} />
       ) : (
@@ -63,10 +66,10 @@ function Comments({ wil }: { wil: Wil }) {
               </div>
               {c.uid === me.uid ? (
                 <Confirm
-                  trigger="지우기"
-                  title="댓글을 지울까요?"
-                  text="되돌릴 수 없어요."
-                  action="지우기"
+                  trigger={t("지우기")}
+                  title={t("댓글을 지울까요?")}
+                  text={t("되돌릴 수 없어요.")}
+                  action={t("지우기")}
                   onConfirm={async () => {
                     await deleteComment(wil.id, c.id)
                     reload()
@@ -82,22 +85,22 @@ function Comments({ wil }: { wil: Wil }) {
       {open ? (
         <div className="mt-4">
           <Textarea
-            aria-label="댓글"
+            aria-label={t("댓글")}
             className="text-base"
             maxLength={500}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="읽고 든 생각을 남겨 보세요"
+            placeholder={t("읽고 든 생각을 남겨 보세요")}
           />
           <div className="mt-2 text-right">
             <Button size="lg" disabled={busy || !text.trim()} onClick={send}>
-              댓글 남기기
+              {t("댓글 남기기")}
             </Button>
           </div>
         </div>
       ) : (
         <p className="mt-3 text-sm text-muted-foreground">
-          공개된 WIL에만 댓글을 남길 수 있어요.
+          {t("공개된 WIL에만 댓글을 남길 수 있어요.")}
         </p>
       )}
     </section>
@@ -118,7 +121,7 @@ export default function WilPage() {
     return { wil, sheep, tils }
   })
   if (data === undefined) return <Status error={error} onRetry={reload} />
-  if (!data) return <Status>글이 없거나 볼 수 없는 글이에요.</Status>
+  if (!data) return <Status>{t("글이 없거나 볼 수 없는 글이에요.")}</Status>
   const { wil, sheep, tils } = data
   const own = wil.uid === me.uid
   const editable = wil.week >= addDays(weekOf(today()), -7)
@@ -126,20 +129,20 @@ export default function WilPage() {
     <article className="mx-auto max-w-2xl pt-8">
       {wil.hidden && (
         <p className="mb-5 rounded-lg bg-destructive/10 px-4 py-3 text-sm text-destructive">
-          관리자가 숨긴 글이에요. 다른 사람에게는 보이지 않아요.
+          {t("관리자가 숨긴 글이에요. 다른 사람에게는 보이지 않아요.")}
         </p>
       )}
       <header className="flex items-end justify-between gap-6">
         <div>
           <p className="text-sm text-muted-foreground">
             {weekLabel(wil.week)}
-            {wil.visibility === "private" && " · 나만 보기"}
+            {wil.visibility === "private" && " " + t("· 나만 보기")}
           </p>
           <h1 className="mt-2 text-3xl leading-tight font-bold tracking-tight">
             <Link to={`/ranch/${wil.uid}`} className="hover:underline">
               {wil.name}
             </Link>
-            의 한 주
+            {t("의 한 주")}
           </h1>
         </div>
         {sheep && sheep.stage > 0 && (
@@ -152,11 +155,11 @@ export default function WilPage() {
           />
         )}
       </header>
-      <h2 className="mt-9 text-lg font-semibold">배운 것</h2>
+      <h2 className="mt-9 text-lg font-semibold">{t("배운 것")}</h2>
       <Md className="mt-3">{wil.learned}</Md>
       {wil.sites.length > 0 && (
         <>
-          <h2 className="mt-10 text-lg font-semibold">공유할 사이트</h2>
+          <h2 className="mt-10 text-lg font-semibold">{t("공유할 사이트")}</h2>
           <ul className="mt-2 divide-y">
             {wil.sites.map((s, i) => {
               const url = safeUrl(s.url)
@@ -185,7 +188,9 @@ export default function WilPage() {
       )}
       {wil.todos.length > 0 && (
         <>
-          <h2 className="mt-10 text-lg font-semibold">다음 주에 할 일</h2>
+          <h2 className="mt-10 text-lg font-semibold">
+            {t("다음 주에 할 일")}
+          </h2>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-primary">
             {wil.todos.map((t, i) => (
               <li
@@ -199,7 +204,7 @@ export default function WilPage() {
         </>
       )}
       <h2 className="mt-10 text-lg font-semibold">
-        이 주의 TIL {tils.length}개
+        {t("이 주의 TIL {0}개", tils.length)}
       </h2>
       {tils.length ? (
         <ul className="-mx-3 mt-1 divide-y">
@@ -209,7 +214,7 @@ export default function WilPage() {
         </ul>
       ) : (
         <p className="mt-2 text-sm text-muted-foreground">
-          볼 수 있는 TIL이 없어요.
+          {t("볼 수 있는 TIL이 없어요.")}
         </p>
       )}
       <footer className="mt-10 flex flex-wrap items-center gap-2 border-t pt-5">
@@ -227,15 +232,15 @@ export default function WilPage() {
                 to={`/write?tab=wil&week=${wil.week}`}
                 className={linkButton({ variant: "ghost", size: "sm" })}
               >
-                고치기
+                {t("고치기")}
               </Link>
             )}
             {!wil.hidden && (
               <Confirm
-                trigger="지우기"
-                title="이 WIL을 지울까요?"
-                text="양의 장식도 함께 사라져요. 되돌릴 수 없어요."
-                action="지우기"
+                trigger={t("지우기")}
+                title={t("이 WIL을 지울까요?")}
+                text={t("양의 장식도 함께 사라져요. 되돌릴 수 없어요.")}
+                action={t("지우기")}
                 onConfirm={async () => {
                   await deleteWil(wil)
                   nav("/", { replace: true })

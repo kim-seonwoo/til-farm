@@ -1,11 +1,12 @@
+import { lang } from "@/lib/i18n"
 import { Link } from "react-router"
 
 // 공개 배포 전에 반드시 채운다
-const OPERATOR = ""
+const OPERATOR: string = lang === "en" ? "TIL Farm operator" : "TIL Farm 운영자"
 const CONTACT: string = import.meta.env.VITE_CONTACT ?? ""
 const todo = (v: string) => v || "[공개 전 입력 필요]"
 
-const sections: [string, string[]][] = [
+const ko: [string, string[]][] = [
   [
     "수집하는 정보",
     [
@@ -42,17 +43,58 @@ const sections: [string, string[]][] = [
   ],
 ]
 
+const enSections: typeof ko = [
+  [
+    "What we collect",
+    [
+      "When you sign in, Google gives us your name, email address, profile photo URL and an account identifier. Firebase may also keep sign-in records such as your device and IP address.",
+      "We store what you enter: your display name, TILs, WILs, comments, hay and reports.",
+      "Unsaved drafts are kept in your browser on the device you use. We don't use advertising or analytics tools.",
+    ],
+  ],
+  [
+    "Why we use it",
+    [
+      "Only to sign you in, to save and show your posts and sheep, and to handle reports.",
+    ],
+  ],
+  [
+    "What other users can see",
+    [
+      "Everyone who is signed in can see your name, public posts and comments, your sheep's stages, and the dates you wrote.",
+      "Only you and the admins can read private posts. Making a post private still shows that you wrote that day and your sheep's stage.",
+      "Your email address and profile photo are never shown to other users.",
+    ],
+  ],
+  [
+    "Where it is stored",
+    [
+      "Google's Firebase handles sign-in, storage and hosting for us. Posts are stored in Seoul, South Korea. Sign-in data may be processed on Google servers in the United States and other countries.",
+      "We don't sell your personal information or give it to any other third party.",
+    ],
+  ],
+  [
+    "How long we keep it",
+    [
+      "We keep your data until you ask us to close your account. You can delete your posts and comments at any time. To delete a post an admin has hidden, please contact us.",
+      "To close your account, or to see, correct or delete your data, write to the address below. We'll confirm it's you, then remove your account and stored data.",
+    ],
+  ],
+]
+const en = lang === "en"
+const sections = en ? enSections : ko
+
 export default function Privacy() {
   return (
     <main className="mx-auto max-w-2xl px-5 py-12">
       <Link
-        to="/"
+        to={en ? "/en" : "/"}
         className="text-sm text-muted-foreground hover:text-foreground"
       >
-        TIL Farm으로 돌아가기
+        {en ? "Back to TIL Farm" : "TIL Farm으로 돌아가기"}
       </Link>
       <h1 className="mt-6 text-3xl font-bold tracking-tight">
-        개인정보 처리방침
+        {en ? "Privacy policy" : "개인정보 처리방침"}
       </h1>
       {sections.map(([title, lines]) => (
         <section key={title} className="mt-9">
@@ -65,9 +107,15 @@ export default function Privacy() {
         </section>
       ))}
       <section className="mt-9">
-        <h2 className="text-lg font-semibold">운영자와 문의</h2>
-        <p className="mt-2">운영자: {todo(OPERATOR)}</p>
-        <p className="mt-1">문의: {todo(CONTACT)}</p>
+        <h2 className="text-lg font-semibold">
+          {en ? "Operator and contact" : "운영자와 문의"}
+        </h2>
+        <p className="mt-2">
+          {en ? "Operator" : "운영자"}: {todo(OPERATOR)}
+        </p>
+        <p className="mt-1">
+          {en ? "Contact" : "문의"}: {todo(CONTACT)}
+        </p>
       </section>
     </main>
   )

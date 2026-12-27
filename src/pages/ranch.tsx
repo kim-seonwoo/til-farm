@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n"
 import { useState } from "react"
 import { Link, useParams } from "react-router"
 import { ChevronLeft, ChevronRight } from "lucide-react"
@@ -14,7 +15,15 @@ import { useAuth, useMe } from "@/lib/auth"
 import { getProfile, getRanch, getUserTils, getUserWils } from "@/lib/data"
 import { sheepName } from "@/lib/sheep"
 import { useLoad } from "@/lib/use-load"
-import { addDays, dayName, shortDate, streak, today, weekOf } from "@/lib/week"
+import {
+  addDays,
+  dayName,
+  shortDate,
+  streak,
+  today,
+  weekOf,
+  yearMonth,
+} from "@/lib/week"
 
 function Rename() {
   const { me, rename } = useAuth()
@@ -27,7 +36,7 @@ function Rename() {
         className="text-muted-foreground"
         onClick={() => setName(me!.name)}
       >
-        이름 바꾸기
+        {t("이름 바꾸기")}
       </Button>
     )
   return (
@@ -38,22 +47,24 @@ function Rename() {
         try {
           await rename(name.trim())
           setName(null)
-          toast.success("이름을 바꿨어요. 이미 쓴 글에는 예전 이름이 남아요.")
+          toast.success(
+            t("이름을 바꿨어요. 이미 쓴 글에는 예전 이름이 남아요.")
+          )
         } catch {
-          toast.error("이름을 바꾸지 못했어요.")
+          toast.error(t("이름을 바꾸지 못했어요."))
         }
       }}
     >
       <Input
         className="h-9 w-40"
-        aria-label="새 이름"
+        aria-label={t("새 이름")}
         autoFocus
         maxLength={20}
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
       <Button size="lg" type="submit" disabled={!name.trim()}>
-        저장
+        {t("저장")}
       </Button>
     </form>
   )
@@ -71,14 +82,12 @@ function Calendar({ days }: { days: Set<string> }) {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h2 className="font-semibold">
-          {+month.slice(0, 4)}년 {+month.slice(5)}월
-        </h2>
+        <h2 className="font-semibold">{yearMonth(month)}</h2>
         <div>
           <Button
             variant="ghost"
             size="icon-lg"
-            aria-label="이전 달"
+            aria-label={t("이전 달")}
             onClick={() => setMonth(addDays(first, -1).slice(0, 7))}
           >
             <ChevronLeft />
@@ -86,7 +95,7 @@ function Calendar({ days }: { days: Set<string> }) {
           <Button
             variant="ghost"
             size="icon-lg"
-            aria-label="다음 달"
+            aria-label={t("다음 달")}
             disabled={month >= now.slice(0, 7)}
             onClick={() => setMonth(nextFirst.slice(0, 7))}
           >
@@ -113,7 +122,7 @@ function Calendar({ days }: { days: Set<string> }) {
             )}
           >
             {+d.slice(8)}
-            {days.has(d) && <span className="sr-only"> 씀</span>}
+            {days.has(d) && <span className="sr-only">{t("씀")}</span>}
           </span>
         ))}
       </div>
@@ -131,21 +140,21 @@ export default function Ranch() {
   )
   if (!data) return <Status error={error} onRetry={reload} />
   const [profile, all] = data
-  if (!profile) return <Status>없는 목장이에요.</Status>
+  if (!profile) return <Status>{t("없는 목장이에요.")}</Status>
   const herd = all.filter((s) => s.stage > 0)
   const days = new Set(herd.flatMap((s) => s.days))
   const run = streak(days)
   const stats = [
-    ["양", `${herd.length}마리`],
-    ["희귀 양", `${herd.filter((s) => s.stage === 7).length}마리`],
-    ["이어 쓰기", `${run}일째`],
+    [t("양"), t("{0}마리", herd.length)],
+    [t("희귀 양"), t("{0}마리", herd.filter((s) => s.stage === 7).length)],
+    [t("이어 쓰기"), t("{0}일째", run)],
   ]
   return (
     <div key={uid}>
       <div className="flex flex-wrap items-end justify-between gap-6 pt-6 pb-6">
         <div className="flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            {own ? me.name : profile}의 목장
+            {t("{0}의 목장", own ? me.name : profile)}
           </h1>
           {own && <Rename />}
         </div>
@@ -166,7 +175,7 @@ export default function Ranch() {
             className="text-muted-foreground"
             onClick={() => setLined((v) => !v)}
           >
-            {lined ? "목장에 풀어놓기" : "주별로 줄 세우기"}
+            {lined ? t("목장에 풀어놓기") : t("주별로 줄 세우기")}
           </Button>
         </div>
       )}
@@ -191,7 +200,7 @@ export default function Ranch() {
                         {sheepName(s.stage, s.week)}
                       </span>
                       <span className="text-foreground/70">
-                        {shortDate(s.week)} 주
+                        {t("{0} 주", shortDate(s.week))}
                       </span>
                     </span>
                   </>
@@ -213,7 +222,10 @@ export default function Ranch() {
             </ul>
           ) : (
             <Status>
-              아직 양이 없어요.{own && " 첫 TIL을 쓰면 한 마리가 태어나요."}
+              {t(
+                "아직 양이 없어요.{0}",
+                own && " " + t("첫 TIL을 쓰면 한 마리가 태어나요.")
+              )}
             </Status>
           )}
         </div>
@@ -234,7 +246,7 @@ export default function Ranch() {
               id={`utils:${uid}`}
               load={(a) => getUserTils(uid, own, a)}
               row={(t) => <TilRow key={t.id} til={t} showName={false} />}
-              empty="볼 수 있는 TIL이 없어요."
+              empty={t("볼 수 있는 TIL이 없어요.")}
               className="-mx-3 divide-y"
             />
           </TabsContent>
@@ -246,7 +258,7 @@ export default function Ranch() {
                 next: null,
               })}
               row={(w) => <WilCard key={w.id} wil={w} />}
-              empty="볼 수 있는 WIL이 없어요."
+              empty={t("볼 수 있는 WIL이 없어요.")}
               className="mt-2 grid gap-4"
             />
           </TabsContent>

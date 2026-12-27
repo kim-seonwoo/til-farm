@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Status } from "@/components/bits"
@@ -20,7 +21,7 @@ function Item({ r, onDone }: { r: Report; onDone: () => void }) {
       await f()
       after()
     } catch {
-      toast.error("처리하지 못했어요.")
+      toast.error(t("처리하지 못했어요."))
     }
   }
   if (data === undefined)
@@ -31,14 +32,14 @@ function Item({ r, onDone }: { r: Report; onDone: () => void }) {
     )
   return (
     <li className="py-6">
-      <p className="text-sm text-muted-foreground">신고 이유</p>
+      <p className="text-sm text-muted-foreground">{t("신고 이유")}</p>
       <p className="font-medium">{r.reason}</p>
       {data ? (
         <div className="mt-3 rounded-lg bg-muted p-4 text-sm">
           <p className="font-semibold">
             {data.name}
             {data.title && ` · ${data.title}`}
-            {data.hidden && " · 숨김"}
+            {data.hidden && " " + t("· 숨김")}
           </p>
           <p className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap">
             {data.body ?? data.learned}
@@ -46,7 +47,7 @@ function Item({ r, onDone }: { r: Report; onDone: () => void }) {
         </div>
       ) : (
         <p className="mt-3 text-sm text-muted-foreground">
-          이미 지워진 글이에요.
+          {t("이미 지워진 글이에요.")}
         </p>
       )}
       <div className="mt-3 flex gap-2">
@@ -56,7 +57,7 @@ function Item({ r, onDone }: { r: Report; onDone: () => void }) {
             size="lg"
             onClick={act(() => setHidden(r.path, !data.hidden), reload)}
           >
-            {data.hidden ? "다시 보이기" : "숨기기"}
+            {data.hidden ? t("다시 보이기") : t("숨기기")}
           </Button>
         )}
         <Button
@@ -64,7 +65,7 @@ function Item({ r, onDone }: { r: Report; onDone: () => void }) {
           size="lg"
           onClick={act(() => closeReport(r.id), onDone)}
         >
-          처리 완료
+          {t("처리 완료")}
         </Button>
       </div>
     </li>
@@ -76,10 +77,10 @@ export default function Admin() {
   const { data, error, reload } = useLoad("reports", () =>
     me.admin ? getReports() : Promise.resolve([])
   )
-  if (!me.admin) return <Status>관리자만 볼 수 있어요.</Status>
+  if (!me.admin) return <Status>{t("관리자만 볼 수 있어요.")}</Status>
   return (
     <div className="mx-auto max-w-2xl pt-6">
-      <h1 className="text-2xl font-bold tracking-tight">신고 관리</h1>
+      <h1 className="text-2xl font-bold tracking-tight">{t("신고 관리")}</h1>
       {!data ? (
         <Status error={error} onRetry={reload} />
       ) : data.length ? (
@@ -89,7 +90,7 @@ export default function Admin() {
           ))}
         </ul>
       ) : (
-        <Status>처리할 신고가 없어요.</Status>
+        <Status>{t("처리할 신고가 없어요.")}</Status>
       )}
     </div>
   )

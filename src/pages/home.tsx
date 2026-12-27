@@ -1,3 +1,4 @@
+import { t } from "@/lib/i18n"
 import { useState } from "react"
 import { Link } from "react-router"
 import { linkButton } from "@/lib/link-button"
@@ -44,7 +45,7 @@ function Zone({
   return (
     <section
       className="flex grow flex-col justify-end"
-      aria-label={`${stage}단계`}
+      aria-label={t("{0}단계", stage)}
     >
       <ul className="flex flex-wrap items-end gap-x-2 gap-y-4">
         {shown.items.map((s) => (
@@ -61,20 +62,20 @@ function Zone({
                 size={112}
               />
               <span className="max-w-24 truncate text-xs font-medium">
-                {s.uid === myUid ? "나" : s.name}
+                {s.uid === myUid ? t("나") : s.name}
               </span>
             </button>
           </li>
         ))}
       </ul>
       <p className="mt-2 border-t border-pasture-line pt-2 text-xs text-foreground/70">
-        {stage}단계 · {shown.total}마리
+        {t("{0}단계 · {1}마리", stage, shown.total)}
         {shown.total > shown.items.length && (
           <button
             className="ml-2 underline underline-offset-2"
             onClick={() => setSize((n) => n + 12)}
           >
-            더 보기
+            {t("더 보기")}
           </button>
         )}
       </p>
@@ -114,7 +115,7 @@ function Flock({ week, mine }: { week: string; mine?: SheepT | null }) {
           ))}
         </div>
       ) : (
-        <Status>아직 양이 없어요. 이번 주 첫 TIL을 써 보세요.</Status>
+        <Status>{t("아직 양이 없어요. 이번 주 첫 TIL을 써 보세요.")}</Status>
       )}
       <Dialog open={!!pick} onOpenChange={(o) => !o && setPick(null)}>
         <DialogContent>
@@ -131,10 +132,14 @@ function Flock({ week, mine }: { week: string; mine?: SheepT | null }) {
               </div>
               <DialogHeader className="text-center">
                 <DialogTitle className="text-lg">
-                  {pick.name}의 {sheepName(pick.stage, pick.week)}
+                  {t("{0}의 {1}", pick.name, sheepName(pick.stage, pick.week))}
                 </DialogTitle>
                 <DialogDescription>
-                  {pick.stage}단계{pick.wil ? " · WIL까지 썼어요" : ""}
+                  {t(
+                    "{0}단계{1}",
+                    pick.stage,
+                    pick.wil ? " " + t("· WIL까지 썼어요") : ""
+                  )}
                 </DialogDescription>
               </DialogHeader>
               <WeekDots
@@ -154,7 +159,7 @@ function Flock({ week, mine }: { week: string; mine?: SheepT | null }) {
                   to={`/ranch/${pick.uid}`}
                   className={linkButton({ variant: "outline", size: "lg" })}
                 >
-                  목장 구경하기
+                  {t("목장 구경하기")}
                 </Link>
               </div>
             </>
@@ -179,10 +184,14 @@ export default function Home() {
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 pt-6 pb-6">
         <div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            이번 주 목장
+            {t("이번 주 목장")}
           </h1>
           <p className="mt-1.5 text-sm text-muted-foreground">
-            {weekLabel(week)} · 7일을 채우면 {rareOf(week).name}이 돼요
+            {t(
+              "{0} · 7일을 채우면 {1}이 돼요",
+              weekLabel(week),
+              rareOf(week).name
+            )}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-4">
@@ -194,30 +203,32 @@ export default function Home() {
               variant: wrote ? "outline" : "default",
             })}
           >
-            {wrote ? "오늘 글 고치기" : "오늘의 TIL 쓰기"}
+            {wrote ? t("오늘 글 고치기") : t("오늘의 TIL 쓰기")}
           </Link>
         </div>
       </div>
       <Flock week={week} mine={mine} />
       <section className="mt-14">
-        <h2 className="mb-4 text-xl font-bold tracking-tight">WIL 게시판</h2>
+        <h2 className="mb-4 text-xl font-bold tracking-tight">
+          {t("WIL 게시판")}
+        </h2>
         <Paged
           id="wils"
           load={getWils}
           row={(w) => <WilCard key={w.id} wil={w} />}
-          empty="아직 올라온 WIL이 없어요."
+          empty={t("아직 올라온 WIL이 없어요.")}
           className="grid gap-4 md:grid-cols-2"
         />
       </section>
       <section className="mt-14">
         <h2 className="mb-2 text-xl font-bold tracking-tight">
-          {monthLabel(now)}의 TIL
+          {t("{0}의 TIL", monthLabel(now))}
         </h2>
         <Paged
           id={`tils:${month}`}
           load={(a) => getMonthTils(month, a)}
           row={(t) => <TilRow key={t.id} til={t} />}
-          empty="이번 달에 올라온 TIL이 없어요."
+          empty={t("이번 달에 올라온 TIL이 없어요.")}
           className="-mx-3 divide-y"
         />
       </section>
