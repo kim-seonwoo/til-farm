@@ -1,3 +1,4 @@
+import { PluginGuide } from "@/components/plugin-guide"
 import { lang, saveLang, t } from "@/lib/i18n"
 import type { ReactNode } from "react"
 import { Link } from "react-router"
@@ -176,6 +177,9 @@ export function Landing({ children }: { children: ReactNode }) {
               </div>
             ))}
           </dl>
+          <div className="mt-10">
+            <PluginGuide />
+          </div>
         </section>
       </main>
       <footer className="border-t py-8 text-sm text-muted-foreground">

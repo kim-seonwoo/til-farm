@@ -1,3 +1,4 @@
+import { PluginGuide } from "@/components/plugin-guide"
 import { track } from "@/lib/analytics"
 import { lang, t } from "@/lib/i18n"
 import { useEffect, useRef, useState, type FormEvent } from "react"
@@ -751,6 +752,9 @@ export default function Write() {
         </TabsList>
         <TabsContent value="til">
           <TilTab now={now} />
+          <div className="mt-10">
+            <PluginGuide />
+          </div>
         </TabsContent>
         <TabsContent value="wil">
           <WilTab now={now} />

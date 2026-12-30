@@ -217,4 +217,17 @@ export const en = {
   "방문 통계 켜기": "Turn on analytics",
   "가져온 초안이에요. 아직 저장하지 않았어요. 회사 코드나 비밀값이 없는지 확인해 주세요.":
     "This is an imported draft and isn't saved yet. Check that it has no company code or secrets.",
+  복사했어요: "Copied",
+  "복사하지 못했어요. 직접 선택해 복사해 주세요.":
+    "Couldn't copy. Please select the text and copy it.",
+  "{0} 복사": "Copy {0}",
+  "Claude Code를 쓴다면 /til로 초안을 만들 수 있어요":
+    "Using Claude Code? Draft your TIL with /til",
+  "Claude Code와 한 작업에서 배운 것을 정리해 쓰기 화면에 채워 줘요. 저장을 누르기 전에는 올라가지 않아요.":
+    "It turns what you learned in a Claude Code session into a draft and fills in the write page. Nothing is uploaded until you press save.",
+  "Claude Code에 한 줄씩 따로 입력해 설치하세요. Node.js가 필요해요.":
+    "To install, enter these in Claude Code one at a time. Requires Node.js.",
+  "설치한 뒤 작업을 마치고 /til을 입력하세요. 주제를 붙여도 돼요.":
+    "Once installed, type /til when you finish working. You can add a topic too.",
+  "/til 캐시가 안 지워지던 이유": "/til why the cache never cleared",
 } as const
